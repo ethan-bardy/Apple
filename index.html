@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse stratégique d'Apple – SAÉ BUT Informatique</title>
+    <style>
+        :root {
+            --apple-gray: #1d1d1f;
+            --apple-light-gray: #f5f5f7;
+            --apple-blue: #0071e3;
+            --apple-hover-blue: #0077ed;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            color: var(--apple-gray);
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-16) var(--space-24);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--apple-gray);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-32);
+            list-style: none;
+            height: auto;
+        }
+
+        .nav-links a {
+            color: var(--apple-gray);
+            text-decoration: none;
+            font-size: 20px;
+            transition: opacity 0.3s;
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-links a.active {
+            opacity: 1;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--apple-gray);
+            color: rgb(227, 227, 227);
+            text-align: center;
+            padding: var(--space-48) var(--space-24);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('img/bb.jpg');
+            background-repeat: no-repeat, repeat;
+            background-size: 100% 100%, 900px;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 600;
+            margin-bottom: var(--space-16);
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero p {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: var(--space-32);
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--apple-blue);
+            color: white;
+            padding: 12px 24px;
+            
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--apple-hover-blue);
+        }
+
+        /* Content Sections */
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--space-48) var(--space-24);
+        }
+
+        .content-section h2 {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: var(--space-24);
+            letter-spacing: -0.5px;
+        }
+
+        .content-section h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: var(--space-32);
+            margin-bottom: var(--space-16);
+        }
+
+        .content-section p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: var(--space-16);
+            color: #333;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-32);
+        }
+
+        .card {
+            background: var(--apple-light-gray);
+            padding: var(--space-32);
+            border: 1px solid black;
+            border-radius: 18px;
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h4 {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: var(--space-16);
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* Lists */
+        .content-list {
+            list-style: none;
+            margin: var(--space-24) 0;
+        }
+
+        .content-list li {
+            padding: var(--space-16);
+            margin-bottom: var(--space-16);
+            background: var(--apple-light-gray);
+            border-radius: 12px;
+            border: 1px solid black;
+            font-size: 17px;
+            color: #333;
+
+        }
+
+        .content-list li strong {
+            display: block;
+            margin-bottom: var(--space-8);
+            color: var(--apple-gray);
+        }
+
+        /* SWOT Analysis */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-24);
+            margin: var(--space-32) 0;
+        }
+
+        .swot-card {
+            padding: var(--space-24);
+            border-radius: 18px;
+            background: var(--apple-light-gray);
+        }
+
+        .swot-card h4 {
+            font-size: 24px;
+            margin-bottom: var(--space-16);
+        }
+
+        .swot-card.forces { border-left: 4px solid #34c759; }
+        .swot-card.faiblesses { border-left: 4px solid #ff9500; }
+        .swot-card.opportunites { border-left: 4px solid #007aff; }
+        .swot-card.menaces { border-left: 4px solid #ff3b30; }
+
+        .swot-card ul {
+            list-style: none;
+        }
+
+        .swot-card li {
+            padding: var(--space-8) 0;
+            font-size: 15px;
+            padding-left: var(--space-16);
+            position: relative;
+        }
+
+        .swot-card li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--apple-light-gray);
+            padding: var(--space-48) var(--space-24);
+            margin-top: var(--space-48);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: var(--space-8);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-24);
+            margin-top: var(--space-24);
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--apple-blue);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 21px; }
+            .content-section h2 { font-size: 32px; }
+            .swot-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+        img {
+            max-width: 100%;    
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+
+        title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--apple-gray);
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#accueil" class="logo">Analyse Apple</a>
+            <ul class="nav-links">
+                <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                <li><a href="#presentation" class="nav-link">Présentation</a></li>
+                <li><a href="#culture" class="nav-link">Culture</a></li>
+                <li><a href="#diagnostic" class="nav-link">Diagnostic</a></li>
+                <li><a href="#marketing" class="nav-link">Marketing</a></li>
+                <li><a href="#strategie" class="nav-link">Stratégie</a></li>
+                <li><a href="#bibliographie" class="nav-link">Bibliographie</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Accueil -->
+        <div id="accueil" class="page active">
+            <section class="hero">
+                <h1>Analyse stratégique d'Apple</h1>
+                <p>Projet étudiant – SAÉ BUT Informatique, IUT de Reims</p>
+                <a href="#presentation" class="cta-button">Découvrir l'analyse</a>
+            </section>
+            <div class="content-section">
+                <h2>Présentation du projet</h2>
+                <p>Le site a été réalisé pour le projet de SAE nommé Analyse Stratégique d'une organisation dans la matière Introduction à la Gestion des Organisations. L'entreprise choisie est Apple Inc. une entreprise américaine multinationale qui conçoit et commercialise des produits électroniques grand public, des ordinateurs personnels et des logiciels. Fondée en 1976, Apple est devenue l'une des entreprises les plus influentes et innovantes au monde.</p>
+                <p><em>Ce site est un travail étudiant réalisé dans un cadre pédagogique. Il n'est ni affilié à Apple Inc., ni approuvé par l'entreprise.</em></p>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <h4>Équipe</h4>
+                        <p>Projet réalisé en groupe de 4 étudiants</p>
+                        <p>Année 2025-2026</p>
+                    </div>
+                    <div class="card">
+                        <h4>Matière</h4>
+                        <p>Introduction à la Gestion des Organisations</p>
+                    </div>
+                    <div class="card">
+                        <h4>Université</h4>
+                        <p>Université de Reims Champagne-Ardenne</p>
+                        <p>IUT de Reims-Châlons-Charleville – BUT Informatique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Présentation -->
+        <div id="presentation" class="page">
+            <div class="content-section">
+                <h2>Présentation de l'Entreprise</h2>
+                
+                <h3>Histoire et Fondation</h3>
+                <p>Dans le monde d’aujourd’hui, rares sont les entreprises qui ont réussi à marquer l’histoire de manière aussi profonde qu’Apple Inc. Née d’un rêve dans un simple garage californien en 1976, Apple s’est imposée comme l’un des symboles les plus puissants de l’innovation technologique, du design et de la créativité. Son logo une pomme croquée est devenu un emblème universel, reconnu dans chaque coin du globe. Derrière cette simplicité apparente se cache une philosophie audacieuse, une vision du monde où la technologie n’est pas qu’un outil, mais une extension de l’humain.</p>
+                
+                <h3>Secteurs d'activité</h3>
+                <ul class="content-list">
+                    <li><strong>Électronique grand public</strong>iPhone, iPad, Mac, Apple Watch, AirPods</li>
+                    <li><strong>Logiciels et systèmes d’exploitation </strong>iOS, macOS, watchOS, tvOS</li>
+                    <li><strong>Services numériques </strong>App Store, Apple Music, iCloud, Apple TV+, Apple Pay, Apple Arcade, etc.</li>
+                    <li><strong>Technologies liées à la santé et au bien-être</strong>capteurs biométriques, suivi de la condition physique, recherche médicale</li>
+                    <li><strong>Recherche dans l’intelligence artificielle, la réalité augmentée et les processeurs</strong>Apple Silicon, puces M1, M2, M3...</li>
+                </ul>
+                <p>Apple se positionne aujourd’hui comme une entreprise technologique intégrée, maîtrisant toute la chaîne de valeur : du matériel au logiciel, jusqu’aux services numériques, garantissant une expérience utilisateur fluide et cohérente.</p>
+
+                <h3>Historique et évolution</h3>
+                <p>Fondée en 1976 par Steve Jobs, Steve Wozniak et Ronald Wayne, Apple a commencé avec un seul produit : l’Apple I, un ordinateur personnel assemblé à la main. L’année suivante, l’Apple II rencontre un succès retentissant, propulsant la jeune entreprise sur le devant de la scène. En 1984, Apple révolutionne l’informatique avec le Macintosh, premier ordinateur grand public doté d’une interface graphique et d’une souris une innovation majeure à l’époque.
+                Malgré quelques crises dans les années 1990 et le départ de Steve Jobs, Apple renoue avec le succès à son retour en 1997, marquant le début d’une ère de transformation.
+                L’iMac, puis l’iPod, l’iTunes Store et surtout l’iPhone en 2007, redéfinissent complètement l’industrie technologique mondiale.
+                Le lancement de l’iPad (2010), de l’Apple Watch (2015) et de services comme Apple Music et Apple TV+ consolide la place d’Apple comme acteur incontournable du numérique moderne.</p>
+                <a><img src="img/timeline.webp"></a>
+                
+
+                <h3>Appartenance à un groupe</h3>
+                <p>Apple Inc. est une entreprise indépendante cotée en bourse au NASDAQ sous le symbole AAPL.
+                Elle ne fait partie d’aucun groupe ou conglomérat : c’est une multinationale autonome, ce qui lui permet de contrôler son image, sa stratégie et son écosystème sans interférences externes.
+                Cette indépendance a contribué à préserver la cohérence et la qualité de son univers technologique.</p>
+
+                <h3>Dirigeants</h3>
+                <p>Après le décès de Steve Jobs en 2011, Tim Cook devient le CEO (Chief Executive Officer) d’Apple Inc.
+                Connu pour sa rigueur et son management calme, il a su perpétuer la vision de Jobs tout en développant la durabilité, les services et la production responsable.
+                Parmi les autres figures clés :</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h4>Tim Cook</h4>
+                        <p>CEO (Chief Executive Officer)</p>
+                        <img src="img/Tim-Cook.jpg" height="75">
+                    </div>
+                    <div class="card">
+                        <h4>Luca Maestri</h4>
+                        <p>Directeur financier (CFO)</p>
+                        <img src="img/luca-maestri.jpg" height="75">
+                    </div>
+                    <div class="card">
+                        <h4>Jeff Williams</h4>
+                        <p>Directeur des opérations (COO)</p>
+                        <img src="img/jeff.avif" height="75">
+                    </div>
+                    <div class="card">
+                        <h4>Katherine Adams</h4>
+                        <p>Directrice juridique (General Counsel)</p>
+                        <img src="img/Katherine_Adams_2017-12.webp" height="75">
+                    </div>
+                    <div class="card">
+                        <h4>Craig Federighi</h4>
+                        <p>Vice-président senior chargé du développement logiciel</p>
+                        <img src="img/federighi_hero20120727.png" height="75">
+                    </div>
+                </div>
+
+                <h3>Siège social et implantations</h3>
+                <p>Le siège social d’Apple, Apple Park, se situe à Cupertino, en Californie (États-Unis).
+                Inauguré en 2017, ce campus circulaire, surnommé “le vaisseau spatial”, s’étend sur plus de 260 000 m² et accueille plus de 12 000 employés.
+                Conçu par le cabinet d’architecture Foster + Partners, il incarne la philosophie d’Apple : innovation, nature et durabilité.
+                Le bâtiment est alimenté à 100 % par des énergies renouvelables et entouré de plus de 9 000 arbres, représentant un modèle de campus écologique et futuriste.
+                Apple possède également plus de 500 Apple Stores à travers le monde et des bureaux majeurs en Europe (Irlande, France, Royaume-Uni), en Asie (Chine, Japon, Inde) et en Amérique du Nord.</p>
+                <img src="img/siegesocial.jpg" height="500">
+                <p><i>Siège social Apple</i></p>
+                <img src="img/Countries_with_Apple_stores.png" height="700">
+                <p><i>Magasin Apple dans le monde</i></p>
+
+                <h3>Situation économique actuelle</h3>
+                <p>Apple Inc. est aujourd’hui l’une des entreprises les plus puissantes au monde :</p>
+                <ul style="margin-bottom: 20px;"> 
+                    <li><strong>Chiffre d’affaires (2024)</strong>: environ 385 milliards de dollars</li>
+                    <li><strong>Résultat net</strong>: près de 97 milliards de dollars</li>
+                    <li><strong>Nombre d’employés</strong>: environ 161 000 dans le monde</li>
+                    <li><strong>Capitalisation boursière</strong>: plus de 3 000 milliards de dollars, faisant d’Apple la société la plus valorisée de la planète.</li>
+                </ul>
+
+                <p>Cette solidité financière repose sur une stratégie de diversification maîtrisée et un attachement profond à l’expérience utilisateur. Apple investit massivement dans la recherche, les énergies renouvelables et la sécurité des données, confirmant son rôle de leader technologique et éthique.
+                En quelques décennies, Apple est passée du garage de Cupertino à un empire mondial incarné par un campus futuriste et une communauté d’utilisateurs fidèles.
+                Apple n’est donc pas simplement un constructeur de produits électroniques : c’est un créateur d’expériences, un pionnier du design, et un acteur engagé dans la transition écologique et la protection de la vie privée.
+                Elle inspire, fascine et influence, tout en poursuivant un objectif clair : rendre la technologie accessible, intuitive et profondément humaine.
+                En somme, Apple représente ce que peu d’entreprises ont su atteindre :
+                une alliance parfaite entre performance, émotion et vision.
+                Un symbole intemporel de ce que l’ingéniosité humaine peut accomplir lorsqu’elle est guidée par la passion et l’ambition.</p>
+                <img src="img/25752.jpeg" height="400" style="display:inline-block;">
+                <img src="img/33385.jpeg" height="400" style="display:inline-block;">
+                <img src="img/financials-2025-10-4-1.webp" height="400" style="display:inline-block;">
+
+            </div>
+        </div>
+
+        <!-- Page Culture -->
+        <div id="culture" class="page">
+            <div class="content-section">
+                <h2>Culture d'Entreprise</h2>
+                
+                <h3>Héros et Mythes</h3>
+                <p>Chez Apple , Steve Jobs est la figure héroïque par excellence, reconnu pour avoir insufflé une ambition unique : créer des produits qui changent le monde, et imposant un niveau d’exigence rarement égalé. Son histoire personnelle, ses choix radicaux et ses succès sont devenus des mythes internes, nourrissant le sentiment d’appartenance et de fierté au sein des équipes. Les anecdotes autour de lui (exigence extrême, test de la bière pour le recrutement, implication tous azimuts sur les projets, contrôle poussé du travail des équipes) sont transmises comme des “légendes d’entreprise” qui motivent et structurent inconsciemment le quotidien des salariés. De nombreux collaborateurs partagent encore aujourd’hui des histoires sur son regard visionnaire et sur ses méthodes parfois dures, qui forment un récit collectif puissant.</p>
+
+                <h3>Valeurs Fondamentales</h3>
+                <p>Apple promeut des valeurs d’innovation, d’exigence, d’excellence et d’engagement collectif. L’innovation créative, la quête de la simplicité, le respect de l’environnement, la fiabilité et la responsabilité sociale sont mis en avant dans les communications officielles et se retrouvent dans la charte comportementale. Cette culture valorise la discrétion, le secret industriel (notamment sur les nouveaux produits), l’obsession du détail et la recherche permanente d’amélioration. Le recrutement vise avant tout les passionnés, capables d’adhérer à ces valeurs et de s’y reconnaître dans la durée.​</p>
+                
+                <p>Les principes suivants guident les pratiques coemmerciales d'Apple:</p>
+                <ul class="content-list">
+                    <li><strong>Honnêteté </strong>faire preuve d’honnêteté et d’une éthique irréprochable dans toutes nos interactions commerciales.</li>
+                    <li><strong>Respect</strong>traiter avec respect et courtoisie la clientèle, les partenaires, les fournisseurs, le personnel et toutes les autres personnes.</li>
+                    <li><strong>Confidentialité</strong>protéger toutes les Informations confidentielles d’Apple, y compris celles de notre clientèle, de nos partenaires et de nos fournisseurs.</li>
+                    <li><strong>Conformité</strong>s’assurer que toutes les décisions professionnelles sont conformes aux lois et réglementations applicables.</li>
+                </ul>
+
+                <h3>Rites et Codes</h3>
+                <p>Les rites chez Apple se traduisent par un cycle événementiel fort (présentations internes, keynotes spectaculaires, formations à l’Apple University, rituels de lancement produits). Les équipes collaborent souvent dans la confidentialité, encadrées par des procédures strictes qui assurent le contrôle de l’information et du temps. Les codes vestimentaires sont relativement ouverts mais l’appartenance à l’équipe passe par la maîtrise du langage interne, basé sur la passion technologique, le goût du détail et le respect des délais. L’usage de certains symboles (logo, gadgets siglés, gadgets internes) conforte le sentiment d’appartenance.​</p>
+
+                <h3>Comportements et Langages</h3>
+                <p>Le langage chez Apple est orienté vers la solution, l’efficacité et l’amélioration permanente. Les salariés sont encouragés à partager des idées innovantes, à relever des défis complexes et à travailler en équipe sous pression. La communication interne valorise la responsabilité individuelle et collective, le respect de la confidentialité et l’atteinte de résultats concrets. L’intégration repose sur une adhésion forte à ces codes, et sur un partage régulier d’objectifs clairs.​</p>
+                
+                <h3>Tabous</h3>
+                <p>Parmi les tabous internes figurent la remise en question publique des décisions stratégiques, la discussion d’échecs passés, la divulgation d’informations confidentielles. Le culte du secret va jusqu’à cloisonner les équipes lors des développements clés, afin d’éviter toute fuite d’information. L’engagement total pour l’entreprise est attendu, et il est mal vu de ne pas s’aligner sur ces valeurs, ou de privilégier une carrière individuelle au détriment de l’intérêt collectif. Les sujets de conflit ou d’échecs majeurs ne sont pas abordés dans l’espace public de l’entreprise.</p>
+
+                <h3>Style de Management et Particularités</h3>
+                <p>Apple se distingue par un management hybride, oscillant entre autoritarisme visionnaire et responsabilisation forte. La structure organisationnelle est atypique : chaque grand projet est confié à un leader unique, à la façon d’une “constellation de start-up” où la prise de décision est accélérée et la responsabilisation élevée. La culture du secret, couplée à une gestion exigeante des compétences et à la fidélisation des talents, fait partie de l’ADN managérial. Le processus de recrutement est particulièrement long et exigeant, privilégiant les “fit culturels” et l’esprit d’équipe. La hiérarchie laisse de l’autonomie, mais attend des salariés un engagement total et une capacité à supporter la pression, tout en innovant.</p>
+                
+            </div>
+        </div>
+
+        <!-- Page Diagnostic Stratégique -->
+        <div id="diagnostic" class="page">
+            <div class="content-section">
+                <h2>Diagnostic Stratégique</h2>
+                <h3>Analyse SWOT</h3>
+                <img src="img/tab.png">
+
+                <h3>Analyse PESTEL d’Apple</h3>
+                <ul>
+                    <li>Politique  : Profitera de la stabilité des pays développés, mais confrontée à la guerre commerciale US-Chine et variation des politiques douanières ; risques de taxes supplémentaires sur composants ou produits finis.</li>
+                    <li>Économique  : Économies stables des pays riches ; forte croissance des marchés émergents ; instabilité des revenus disponibles pour certains consommateurs qui peuvent retarder ou annuler l’achat (produits premium).​</li>
+                    <li>Socioculturel : Forte demande en mobilité numérique ; montée de la dépendance à l’écosystème Apple ; anti-Apple sentiments autour des pratiques commerciales et réparations ; nécessité d’être irréprochable sur la RSE</li>
+                    <li>Technologique : Croissance du marché des services cloud ; opportunité d’étendre l’offre IA, VR/AR ; forte innovation chez les concurrents, pression permanente pour rester leader technologique.​</li>
+                    <li>Environnemental  : Pression croissante sur la durabilité et efficacité énergétique ; attente d’un engagement environnemental fort (recyclage, plastique réduit, énergie verte).​</li>
+                    <li>Légal : Multiplication des réglementations autour des données personnelles, pression sur les pratiques après-vente/réparabilité.​</li>
+                </ul>
+
+                <h3>Analyse des 5 forces de Porter — Situation Apple fin 2025</h3>
+                <img src="img/tableau.png" height="250">
+                <img src="img/courbe-bourse.png" height="400">
+                <p style="margin-bottom: 20px;" text-align="center"><i>Chiffre d’affaires d’Apple depuis 1999 (en MD$)</i></p>
+                <img src="img/graphtable.png" height="400">
+            </div>
+        </div>
+
+        <!-- Page Plan de Marchéage -->
+        <div id="marketing" class="page">
+            <div class="content-section">
+                <h2>Plan de Marchéage</h2>
+                
+                <h3>Politique de Produit : Innovation, Intégration et Diversification</h3>
+                <p>Apple développe une gamme de produits large et différenciée, articulée autour d’une offre cohérente : iPhone, Mac, iPad, Apple Watch, AirPods et de nombreux services (Apple Music, iCloud, Apple TV+, Apple Pay, etc.), capables de fonctionner en synergie dans un écosystème intégré. Cette profondeur et largeur de gamme permettent de satisfaire des profils variés — des utilisateurs professionnels aux consommateurs en quête de simplicité et de design premium.
+                L’innovation continue (performances, design, nouvelles fonctionnalités logicielles) et l’accent sur l’expérience utilisateur distinguent l’offre Apple, tandis que la simplicité et le minimalisme restent au cœur de l’ADN produit. Les services deviennent également un axe stratégique majeur, offrant des revenus récurrents et renforçant la fidélisation client.​
+                </p>
+
+                <h3>Politique de Prix : Premium, Écrémage et Accessibilité Contrôlée</h3>
+                <p>Apple adopte une stratégie de prix premium : ses produits se positionnent systématiquement dans la fourchette supérieure du marché, renforçant leur statut de bien de luxe technologique. Lors du lancement d’un nouveau produit (par exemple, un nouvel iPhone), la stratégie de “prix d’écrémage” est privilégiée : prix élevé pour capter les adopteurs précoces, puis baisse progressive pour conquérir un public plus large. Cela permet d’optimiser la marge dès le début du cycle de vie tout en s’assurant d’adresser différents segments au fil du temps.
+                Pour toucher des consommateurs sensibles au prix, Apple propose aussi des modèles plus accessibles (ex : iPhone SE, iPad Mini), sans compromettre le prestige de la marque. La politique tarifaire s’appuie aussi sur des différenciations internes (capacité de stockage, coloris) et une certaine stabilité internationale, mais adapte les prix en fonction des marchés locaux, des taxes et des devises.​
+                </p>
+
+                <h3>Politique de Distribution (Place) : Sélective, Directe et Expérience Marque</h3>
+                <p>Le réseau de distribution d’Apple combine points de vente directs (Apple Stores – véritables vitrines expérientielles de la marque), vente en ligne sur son site officiel, applications, et partenariat avec des opérateurs, grandes enseignes et revendeurs agréés. La dimension expérientielle des Apple Stores — architecture premium, démonstrations, conseils personnalisés — contribue à la valeur perçue de la marque  et à la fidélisation.
+                Apple contrôle son réseau pour préserver l’intégrité du prix, éviter les dévalorisations liées à la forte concurrence et proposer une expérience client harmonisée. L’omnicanalité est très avancée : commerce physique, digital, click-and-collect, paiements sans friction via Apple Pay et désormais Tap to Pay pour les commerçants.
+                </p>
+
+                <h3>Politique de Communication (Promotion) : Prestige, Innovation et Émotions</h3>
+                <p>La communication d’Apple est marquée par le minimalisme esthétique, des lancements de produits spectaculaires (“keynotes”), une publicité centrée sur les bénéfices quotidiens et l’expérience utilisateur, plutôt que sur la technique. L’entreprise mise sur des campagnes globales, une forte présence digitale et sociale, mais aussi des événements médiatiques majeurs comme les grands rendez-vous sportifs (sponsoring MLS Season Pass, Friday Night Baseball), qui fédèrent massivement.
+                Très peu de promotions prix ou de remises sont utilisées : le prestige s’entretient aussi par la rareté des rabais. Les relais incluent également le marketing d’influence, le bouche-à-oreille, et le storytelling sur la confidentialité, la durabilité et la créativité. La stratégie vise le luxe accessible par l’innovation autant que par l’image.​
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Page Choix Stratégiques -->
+        <div id="strategie" class="page">
+            <div class="content-section">
+                <h2>Choix Stratégiques de l'Entreprise</h2>
+                
+                <h3>Une Stratégie de différenciation haut de gamme</h3>
+                <p>Depuis ses débuts, Apple s’est imposée grâce à une stratégie de différenciation clairement assumée. L’entreprise ne cherche pas à produire en masse ni à pratiquer des prix bas : elle vise l’excellence, la qualité perçue et l’expérience utilisateur.
+                Apple a compris très tôt que dans le monde de la technologie, le design, la simplicité et l’émotion pouvaient faire la différence. Là où ses concurrents communiquent sur la puissance ou les caractéristiques techniques, Apple met en avant l’usage, le ressenti et l’élégance de ses produits.
+                </p>
+                <p>
+                Le design minimaliste, les matériaux haut de gamme (aluminium, verre, acier inoxydable) et l’ergonomie intuitive incarnent cette différenciation. Chaque produit de l’iPhone au MacBook, en passant par l’Apple Watch reflète une identité visuelle forte et cohérente.
+                Apple crée ainsi un véritable univers sensoriel et émotionnel : acheter un produit Apple, c’est rejoindre une communauté, un mode de vie, une philosophie centrée sur la simplicité et la créativité.
+                </p>
+                <p>
+                Cette stratégie s’appuie aussi sur un écosystème fermé, où tous les appareils et services sont interconnectés. L’utilisateur passe de son iPhone à son Mac ou à ses AirPods sans rupture. Ce lien fort entre les produits renforce la fidélité à la marque et crée une dépendance technologique douce, difficile à briser.
+                En d’autres termes, Apple ne se contente pas de vendre des produits : elle vend une expérience globale et harmonieuse, où chaque élément complète les autres.</p>
+                </p>
+                <img src="img/8fbb1af110be2df1ecee1203ca2028c5.jpg" height="400">
+
+                <h3>Une stratégie d'intégration verticale poussée</h3>
+                <p>Apple se distingue également par une intégration verticale très forte, rare dans l’industrie technologique.
+                Contrairement à la plupart de ses concurrents, l’entreprise maîtrise quasiment toutes les étapes de la chaîne de valeur : la conception du matériel, le développement logiciel, la création de ses processeurs, la distribution et même l’expérience client en magasin.</p>
+                <p>Sur le plan technologique, Apple a fait un pas décisif avec la conception de ses propres puces “Apple Silicon” (M1, M2, M3), qui remplacent les processeurs Intel dans les Mac. Ce choix renforce l’efficacité, l’autonomie et la compatibilité des appareils tout en réduisant la dépendance à des fournisseurs externes.
+                Cette intégration permet également une optimisation parfaite entre matériel et logiciel, donnant naissance à des performances et une stabilité que peu d’entreprises peuvent égaler.</p>
+                <p>Apple contrôle aussi sa distribution à travers son réseau exclusif d’Apple Store physiques et sa plateforme en ligne. Ces espaces ne sont pas de simples points de vente : ils font partie intégrante de la stratégie marketing et servent à transmettre les valeurs de la marque élégance, minimalisme, excellence du service.
+                En maîtrisant directement la relation client, Apple contrôle l’ensemble de l’expérience d’achat et de l’après-vente, assurant un niveau de satisfaction exceptionnel.</p>
+                <p>L’intégration verticale d’Apple lui confère ainsi un avantage compétitif décisif : cohérence technologique, sécurité des données, meilleure maîtrise des coûts stratégiques et image de marque renforcée.</p>
+                <img src="img/Untitled.png">
+                
+                <h3>Une stratégie de diversification cohérente et maîtrisée</h3>
+                <p>Apple a progressivement élargi ses activités tout en gardant une cohérence stratégique autour de son écosystème. Cette diversification est connexe, car chaque nouvelle activité reste liée au cœur de métier initial : la technologie grand public haut de gamme.</p>
+                <p>Au-delà du matériel (iPhone, iPad, Mac, Apple Watch, AirPods, Apple TV, Vision Pro), la marque a développé un pilier solide autour des services numériques : </p>
+                
+                <div class="swot-card opportunites">
+                        <h4>Services Numériques</h4>
+                        <ul>
+                            <li><strong>Apple Music</strong> pour le streaming musical</li>
+                            <li><strong>Apple TV+</strong> pour le contenus audiovisuels</li>
+                            <li><strong>Apple Arcade</strong> pour le jeu vidéo</li>
+                            <li><strong>Apple Pay</strong> et <strong>Apple Card</strong> les services financiers</li>
+                            <li><strong>iCloud</strong> pour le stockage et la synchronisation</li>
+                            <li><strong>Apple Fitness+</strong> pour le bien-etre connecté</li>
+                        </ul>
+                </div>
+
+                <p>Cette diversification permet à Apple de stabiliser ses revenus et de réduire sa dépendance à un produit phare comme l’iPhone. Aujourd’hui, les services représentent une part de plus en plus importante du chiffre d’affaires du groupe (plus de 25 % en 2024).</p>
+                <p>Apple étend aussi sa présence sur des marchés émergents comme la réalité augmentée (Apple Vision Pro) ou la mobilité durable (projets liés à l’automobile et à l’intelligence artificielle).</p>
+                <p>Cependant, chaque diversification respecte la même philosophie : innovation, design et intégration dans l’écosystème Apple. Ce n’est donc jamais une diversification “hasardeuse”, mais un développement réfléchi qui renforce la cohérence globale de la marque.</p>
+                <img src="img/services__6piyx6yonia2_og.png" height="300">
+
+                <h3>Une stratégie d'impartition sélective et maîtrisée</h3>
+                <p>Malgré son intégration verticale, Apple pratique une impartition stratégique (outsourcing) sur certaines étapes où l’externalisation apporte de la flexibilité et des économies.
+                 La production matérielle de ses appareils est par exemple confiée à des partenaires comme Foxconn, Pegatron ou Wistron, principalement situés en Asie. Cette approche permet à Apple de maintenir une grande capacité de production mondiale sans immobiliser trop de capitaux dans des usines.</p>
+                <p>L’entreprise reste néanmoins extrêmement exigeante envers ses partenaires : elle impose ses standards de qualité, ses procédures de confidentialité et ses calendriers de production.
+                 Cette impartition sélective permet à Apple de se concentrer sur ses véritables forces : la conception, l’innovation, le design, le marketing et la gestion de son image.</p>
+                <p>De plus, Apple garde un contrôle étroit sur les éléments stratégiques (systèmes d’exploitation, composants clés, design industriel), tout en externalisant les tâches à plus faible valeur ajoutée.
+                C’est un modèle hybride parfaitement calibré entre maîtrise interne et efficacité externe.</p>
+                <img src="img/mg-624a2aaa-f6e3-4805-8ae7-w1000h680-sc.jpg" height="400">
+
+                <h3>Une stratégie d'expansion internationale sélective</h3>
+                <p>Apple adopte une stratégie de déploiement international maîtrisé, centrée sur les marchés à fort pouvoir d’achat et à forte valeur de marque.
+                La marque est présente dans plus de 150 pays, mais conserve une identité américaine forte. Sa communication repose sur une image universelle innovation, design, liberté créative qui transcende les cultures et séduit un public mondial.</p>
+                <p>Apple adapte légèrement son approche selon les régions : par exemple, des prix différenciés selon les marchés, une présence accrue en Inde et en Chine via des partenariats locaux, ou encore des services ajustés selon les réglementations (comme les moyens de paiement).
+                Cette internationalisation sélective renforce la visibilité mondiale de la marque tout en maintenant son positionnement premium et son contrôle de l’image.</p>
+                <img src="img/7977.jpeg" height="400">
+            </div>
+        </div>
+
+        <!--Bibliographie-->
+        <div id="bibliographie" class="page">
+            <div class="content-section">
+                <h2>Bibliographie</h2>
+                
+                <h3>Source</h3>
+                <ul>
+                    <li>Apple PESTEL Analysis – Business Model Analyst. [en ligne]. S.l. : Business Model Analyst, 03 décembre 2024. S.d. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://businessmodelanalyst.com/fr/analyse-SWOT-de-pomme/">https://businessmodelanalyst.com/fr/analyse-SWOT-de-pomme/</a>
+                    <li>Apple PESTLE/PESTEL Analysis & Recommendations. [en ligne]. S.l. : Panmore Institute, 15 octobre 2025. S.d. [consulté le 05/12/2025]. Disponible à l’adresse :</li>
+                    <a href="https://panmore.com/apple-inc-pestel-pestle-analysis-recommendations">https://panmore.com/apple-inc-pestel-pestle-analysis-recommendations</a>
+                    <li>Apple. Apple – Official Website [en ligne]. Cupertino : Apple Inc., 2025. S.d. [consulté le 05/12/2025]. Disponible à l’adresse :</li>
+                    <a href="https://www.apple.com">https://www.apple.com</a>
+                    <li>Apple Inc. Apple Inc. Form 10-K Annual Report 2024 [en ligne]. Cupertino : Apple Inc., 01 novembre 2024. Mise à jour annuelle. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://investor.apple.com">https://investor.apple.com</a>
+                    <li>Yahoo Finance. Apple Inc. (AAPL) Stock Price & Data [en ligne]. S.l. : Yahoo, 2025. Mise à jour en continu. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://finance.yahoo.com/quote/AAPL">https://finance.yahoo.com/quote/AAPL</a>
+                    <li>Macrotrends. Apple Revenue 2006–2025 | AAPL [en ligne]. S.l. : Macrotrends LLC, 2025. Mise à jour annuelle. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://www.macrotrends.net/stocks/charts/AAPL/apple/revenue">https://www.macrotrends.net/stocks/charts/AAPL/apple/revenue</a>
+                    <li>Business Model Analyst. Apple SWOT Analysis [en ligne]. S.l. : Business Model Analyst, 2024. S.d. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://businessmodelanalyst.com/apple-swot-analysis/">https://businessmodelanalyst.com/apple-swot-analysis/</a>
+                    <li>Harvard Business Review. Articles on Apple and Innovation [en ligne]. Boston : Harvard Business Publishing, 2011-2025. Mise à jour continue. [consulté le 05/12/2025]. Disponible à l’adresse :</li>
+                    <a href="https://hbr.org">https://hbr.org</a>
+                    <li>Statista. Apple Inc. – Statistics & Facts [en ligne]. Hambourg : Statista GmbH, 2025. Mise à jour régulière. [consulté le 05/12/2025]. Disponible à l’adresse :</li>
+                    <a href="https://www.statista.com/topics/847/apple/">https://www.statista.com/topics/847/apple/</a>
+                    <li>The Verge. Apple – News and Product Coverage [en ligne]. New York : Vox Media, 2025. Mise à jour continue. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://www.theverge.com/apple">https://www.theverge.com/apple</a>
+                    <li>Bloomberg. Apple Inc. – Technology News [en ligne]. New York : Bloomberg L.P., 2025. Mise à jour continue. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://www.bloomberg.com/technology">https://www.bloomberg.com/technology</a>
+                    <li>Reuters. Apple Inc. (AAPL.O) Company Profile & News [en ligne]. Londres : Thomson Reuters, 2025. Mise à jour continue. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://www.reuters.com/companies/AAPL.O">https://www.reuters.com/companies/AAPL.O</a>
+                    <li>Les Échos. Dossier Apple – Actualités économiques [en ligne]. Paris : Les Échos, 2025. Mise à jour régulière. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://www.lesechos.fr">https://www.lesechos.fr</a>
+                    <li>Isaacson, Walter. Steve Jobs [en ligne]. New York : Simon & Schuster, 2011. S.d. [consulté le 05/12/2025]. Disponible notamment à l’adresse :</li>
+                    <a href="https://hbr.org">https://hbr.org</a>
+                    <li>
+                        <p>Lashinsky, Adam. Inside Apple [en ligne]. New York : Hachette Book Group, 2012. S.d. [consulté le 05/12/2025]. Disponible sur les principales bases de données académiques et éditeurs en ligne​</p>
+                        <p>Kotler, Philip ; Keller, Kevin Lane. Marketing Management [en ligne]. 15e éd. Harlow : Pearson, 2016. S.d. [consulté le 05/12/2025]. Disponible via les plateformes académiques de l’éditeur Pearson​</p>
+                        <p>Porter, Michael E. Competitive Strategy [en ligne]. New York : Free Press, 1980. S.d. [consulté le 05/12/2025]. Disponible via les plateformes académiques et éditeurs en ligne</p>
+                        <p>Johnson, Gerry ; Scholes, Kevan ; Whittington, Richard. Exploring Corporate Strategy [en ligne]. 9e éd. Harlow : Pearson Education, 2011. S.d. [consulté le 05/12/2025]. Disponible via les bibliothèques numériques universitaires​</p>
+                        <p>TradingView. Apple Inc. (AAPL) Stock Chart [en ligne]. S.l. : TradingView Inc., 2025. Mise à jour en temps réel. [consulté le 05/12/2025]. Disponible à l’adresse : </p>
+                    </li>
+                    <a href="https://www.tradingview.com/symbols/NASDAQ-AAPL/">https://www.tradingview.com/symbols/NASDAQ-AAPL/</a>
+                    <li>TSMC. Taiwan Semiconductor Manufacturing Company Limited – Official Website [en ligne]. Hsinchu : TSMC, 2025. Mise à jour régulière. [consulté le 05/12/2025]. Disponible à l’adresse : </li>
+                    <a href="https://www.tsmc.com">https://www.tsmc.com</a>
+                    <li>Foxconn Technology Group. Foxconn – Official Website [en ligne]. Tucheng : Foxconn, 2025. Mise à jour régulière. [consulté le 05/12/2025]. Disponible à l’adresse :</li>
+                    <a href="https://www.foxconntech.com.tw">https://www.foxconntech.com.tw</a>
+                    <li>McCARTHY, Jerome E. Basic Marketing: A Managerial Approach [en ligne]. Homewood : Richard D. Irwin, 1960. S.d. [consulté le 05/12/2025]. Disponible via les plateformes académiques et catalogues d’éditeur​</li>
+                    <a href="https://fr.wikipedia.org/wiki/Apple">https://fr.wikipedia.org/wiki/Apple</a>
+                </ul>
+
+                <h3>Articles électroniques</h3>
+                <p>Auteur: L’Express.fr.</p>
+                <p>Titre de l’article: Le groupe informatique américain Apple</p>
+                <p>Année, n°, pages: 2014, n° non précisé, 1 page visible en ligne</p>
+                <p>[Consulté le 13/11/2025].</p>
+                <a href="https://www.lexpress.fr/economie/high-tech/apple_1550579.html?cmp_redirect=true">https://www.lexpress.fr/economie/high-tech/apple_1550579.html?cmp_redirect=true</a>
+            
+                <h3>Vidéo en ligne</h3>
+                <ul>
+                    <li>
+                        <p>Auteur: TheAppleFanBoy</p>
+                        <p>Titre de la vidéo: Documentaire Steve Jobs : Son Histoire</p>
+                        <p>Année: 2016</p>
+                        <p>Consulté le 15/11/2025</p>
+                        <a href="https://www.youtube.com/watch?v=HFmbCGrG6O8">https://www.youtube.com/watch?v=HFmbCGrG6O8</a>
+                    </li>
+                    <li>
+                        <p>Auteur: Cyrus North</p>
+                        <p>Titre de la vidéo: Steve Jobs : L’homme qui a révolutionné le monde</p>
+                        <p>Année: 2025</p>
+                        <p>Consulté le 16/11/2025</p>
+                        <a href="https://www.youtube.com/watch?v=bVNHvZiI-So">https://www.youtube.com/watch?v=bVNHvZiI-So</a>
+                    </li>
+                </ul>
+            
+                <h3>Images</h3>
+                <ul>
+                <li>
+                    <p>Auteur: Inconnu</p>
+                    <p>Nom: L’empire d’apple</p>
+                    <a href="https://www.channelnews.fr/wp-content/uploads/2017/02/chartoftheday_7977_l_empire_d_apple_n-421x300.jpg">https://www.channelnews.fr/wp-content/uploads/2017/02/chartoftheday_7977_l_empire_d_apple_n-421x300.jpg</a>
+                </li>
+                <li>
+                    <p>Auteur: Mickaël Bazoge</p>
+                    <p>Nom: La puce Apple M1 bat au cœur des nouveaux Mac</p>
+                    <a href="https://cdn.mgig.fr/2020/11/mg-40649efd-w2598.jpg">https://cdn.mgig.fr/2020/11/mg-40649efd-w2598.jpg</a>
+                </li>
+                <li>
+                    <p>Auteur: Inconnu</p>
+                    <p>Nom: Courbe du cours de bourse Apple sur 1980-2025</p>
+                    <a href="https://sixcolors.com/post/2024/11/apples-fiscal-2024-in-charts/">https://sixcolors.com/post/2024/11/apples-fiscal-2024-in-charts/</a>
+                </li>
+                <li>
+                    <p>Auteur: Statista Charts</p>
+                    <p>Nom: Apple just hit three $100B milestones in 2025</p>
+                    <a href="https://x.com/statistacharts/status/1985647873531232766">https://x.com/statistacharts/status/1985647873531232766</a>
+                </li>
+                <li>
+                    <p>Auteur: Inconnu</p>
+                    <p>Nom: Apple History timeline</p>
+                    <a href="https://www.officetimeline.com/blog/apple-inc-timeline">https://www.officetimeline.com/blog/apple-inc-timeline</a>
+                </li>
+                <li>
+                    <p>Auteur: Inconnu</p>
+                    <p>Nom: Countries with Apple stores</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Countries_with_Apple_stores.jpg">https://commons.wikimedia.org/wiki/File:Countries_with_Apple_stores.jpg</a>
+                </li>
+                <li>
+                    <p>Auteur: David Manners</p>
+                    <p>Nom: Apple’s Search For The NBT</p>
+                    <a href="https://www.electronicsweekly.com/blogs/mannerisms/dilemmas/apples-search-for-the-nbt-2024-01/">https://www.electronicsweekly.com/blogs/mannerisms/dilemmas/apples-search-for-the-nbt-2024-01/</a>
+                </li>
+                <li>
+                    <p>Auteur: Rowena Fernandes</p>
+                    <p>Nom: Performance Branding — How, What and Why is it a better Marketing Strategy</p>
+                    <a href="https://inside.caratlane.com/performance-branding-how-what-and-why-is-it-a-better-marketing-strategy-64d6a2ab2a3b">https://inside.caratlane.com/performance-branding-how-what-and-why-is-it-a-better-marketing-strategy-64d6a2ab2a3b</a>
+                </li>
+                </ul>
+            </div>
+        </div>
+         
+</main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Site créé pour un projet de SAÉ à l'IUT de Reims. Travail étudiant, non affilié à Apple Inc.</p>
+            <p>Les images, logos et marques cités restent la propriété de leurs auteurs et ayants droit, et sont utilisés ici dans un cadre pédagogique, sans but commercial.</p>
+            <p>2025-2026</p>
+            <ul class="footer-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#culture">Culture</a></li>
+                <li><a href="#diagnostic">Diagnostic</a></li>
+                <li><a href="#marketing">Marketing</a></li>
+                <li><a href="#strategie">Stratégie</a></li>
+                <li><a href="#bibliographie">Bibliographie</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation entre les pages
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        function showPage(pageId) {
+            // Masquer toutes les pages
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Afficher la page sélectionnée
+            const targetPage = document.getElementById(pageId.replace('#', ''));
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Mettre à jour les liens actifs
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[href="${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Gérer les clics sur les liens de navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('href');
+                showPage(pageId);
+                
+                // Mettre à jour l'URL sans recharger la page
+                history.pushState(null, '', pageId);
+            });
+        });
+        
+        // Gérer les boutons CTA
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            if (!link.classList.contains('nav-link')) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('href');
+                    showPage(pageId);
+                    history.pushState(null, '', pageId);
+                });
+            }
+        });
+        
+        // Gérer le bouton retour du navigateur
+        window.addEventListener('popstate', () => {
+            const pageId = location.hash || '#accueil';
+            showPage(pageId);
+        });
+        
+        // Afficher la bonne page au chargement
+        window.addEventListener('load', () => {
+            const pageId = location.hash || '#accueil';
+            showPage(pageId);
+        });
+    </script>
+</body>
+</html>
+
